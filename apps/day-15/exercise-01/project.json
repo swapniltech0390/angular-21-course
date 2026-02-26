@@ -1,0 +1,80 @@
+{
+  "name": "day-15-exercise-01",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "app",
+  "sourceRoot": "apps/day-15/exercise-01/src",
+  "tags": [
+    "day-01",
+    "exercise",
+    "starter"
+  ],
+  "targets": {
+    "build": {
+      "executor": "@angular-devkit/build-angular:application",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "outputPath": "dist/apps/day-15/exercise-01",
+        "index": "apps/day-15/exercise-01/src/index.html",
+        "browser": "apps/day-15/exercise-01/src/main.ts",
+        "polyfills": [
+          "zone.js"
+        ],
+        "tsConfig": "apps/day-15/exercise-01/tsconfig.app.json",
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "apps/day-15/exercise-01/public"
+          }
+        ],
+        "styles": [
+          "apps/day-15/exercise-01/src/styles.css"
+        ],
+        "scripts": []
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "500kb",
+              "maximumError": "1mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "2kb",
+              "maximumError": "4kb"
+            }
+          ],
+          "outputHashing": "all"
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve": {
+      "executor": "@angular-devkit/build-angular:dev-server",
+      "configurations": {
+        "production": {
+          "buildTarget": "day-01-exercise-01:build:production"
+        },
+        "development": {
+          "buildTarget": "day-01-exercise-01:build:development"
+        }
+      },
+      "defaultConfiguration": "development",
+      "options": {
+        "port": 4285
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    }
+  }
+}

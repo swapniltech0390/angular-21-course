@@ -1,0 +1,75 @@
+{
+  "name": "day-08-exercise-01-solution",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "app",
+  "sourceRoot": "apps/day-08/exercise-01-solution/src",
+  "tags": [
+    "day-01",
+    "exercise",
+    "solution"
+  ],
+  "targets": {
+    "build": {
+      "executor": "@angular-devkit/build-angular:application",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "outputPath": "dist/apps/day-08/exercise-01-solution",
+        "index": "apps/day-08/exercise-01-solution/src/index.html",
+        "browser": "apps/day-08/exercise-01-solution/src/main.ts",
+        "polyfills": [
+          "zone.js"
+        ],
+        "tsConfig": "apps/day-08/exercise-01-solution/tsconfig.app.json",
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "apps/day-08/exercise-01-solution/public"
+          }
+        ],
+        "styles": [
+          "apps/day-08/exercise-01-solution/src/styles.css"
+        ],
+        "scripts": []
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "500kb",
+              "maximumError": "1mb"
+            }
+          ],
+          "outputHashing": "all"
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve": {
+      "executor": "@angular-devkit/build-angular:dev-server",
+      "configurations": {
+        "production": {
+          "buildTarget": "day-01-exercise-01-solution:build:production"
+        },
+        "development": {
+          "buildTarget": "day-01-exercise-01-solution:build:development"
+        }
+      },
+      "defaultConfiguration": "development",
+      "options": {
+        "port": 4246
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    }
+  }
+}

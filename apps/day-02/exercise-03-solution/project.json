@@ -1,0 +1,45 @@
+{
+  "name": "day-02-exercise-03-solution",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "app",
+  "sourceRoot": "apps/day-02/exercise-03-solution/src",
+  "tags": [
+    "day-01",
+    "solution"
+  ],
+  "targets": {
+    "build": {
+      "executor": "@angular-devkit/build-angular:application",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "outputPath": "dist/apps/day-02/exercise-03-solution",
+        "index": "apps/day-02/exercise-03-solution/src/index.html",
+        "browser": "apps/day-02/exercise-03-solution/src/main.ts",
+        "polyfills": [
+          "zone.js"
+        ],
+        "tsConfig": "apps/day-02/exercise-03-solution/tsconfig.app.json",
+        "assets": [],
+        "styles": [
+          "apps/day-02/exercise-03-solution/src/styles.css"
+        ],
+        "scripts": []
+      }
+    },
+    "serve": {
+      "executor": "@angular-devkit/build-angular:dev-server",
+      "options": {
+        "buildTarget": "day-01-exercise-03-solution:build",
+        "port": 4212
+      },
+      "configurations": {
+        "production": {
+          "buildTarget": "day-01-exercise-03-solution:build:production"
+        }
+      }
+    }
+  }
+}
